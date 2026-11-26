@@ -15,7 +15,7 @@ This project is structured into **nine phases** across **two major releases**. A
 | Phase | Release | Description | Status |
 |:---:|:---:|:---|:---:|
 | **0** | Release 1 | Project Setup, Governance & Planning | ✅ **Done** |
-| **1** | Release 1 | Data Collection & Understanding | ⬜ Not started |
+| **1** | Release 1 | Data Collection & Understanding | ✅ **Done** |
 | **2** | Release 1 | Data Cleaning & Preprocessing Pipeline | ⬜ Not started |
 | **3** | Release 1 | Exploratory Data Analysis (EDA) | ⬜ Not started |
 | **4** | Release 1 | Feature Engineering & Selection | ⬜ Not started |

@@ -1,0 +1,572 @@
+{
+  "dimensions": {
+    "rows": 7043,
+    "columns": 21,
+    "duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "memory_usage_mb": 7.7882
+  },
+  "column_types": {
+    "identifier": [
+      "customerID"
+    ],
+    "target": [
+      "Churn"
+    ],
+    "semantic_numerical": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "semantic_categorical": [
+      "gender",
+      "SeniorCitizen",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod"
+    ],
+    "pandas_numeric": [
+      "SeniorCitizen",
+      "tenure",
+      "MonthlyCharges"
+    ],
+    "pandas_object": [
+      "customerID",
+      "gender",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "TotalCharges",
+      "Churn"
+    ]
+  },
+  "target_distribution": {
+    "target_column": "Churn",
+    "total_records": 7043,
+    "counts": {
+      "No": 5174,
+      "Yes": 1869
+    },
+    "percentages": {
+      "No": 73.46,
+      "Yes": 26.54
+    },
+    "imbalance_ratio": 2.77
+  },
+  "schema": [
+    {
+      "column": "customerID",
+      "pandas_dtype": "object",
+      "semantic_role": "identifier",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 7043,
+      "sample_values": [
+        "7590-VHVEG",
+        "5575-GNVDE",
+        "3668-QPYBK",
+        "7795-CFOCW"
+      ],
+      "description": "Unique customer identifier"
+    },
+    {
+      "column": "gender",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 2,
+      "sample_values": [
+        "Female",
+        "Male"
+      ],
+      "description": "Customer gender (Female, Male)"
+    },
+    {
+      "column": "SeniorCitizen",
+      "pandas_dtype": "int64",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 2,
+      "sample_values": [
+        "0",
+        "1"
+      ],
+      "description": "Whether the customer is a senior citizen (1 = Yes, 0 = No)"
+    },
+    {
+      "column": "Partner",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 2,
+      "sample_values": [
+        "Yes",
+        "No"
+      ],
+      "description": "Whether the customer has a partner (Yes, No)"
+    },
+    {
+      "column": "Dependents",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 2,
+      "sample_values": [
+        "No",
+        "Yes"
+      ],
+      "description": "Whether the customer has dependents (Yes, No)"
+    },
+    {
+      "column": "tenure",
+      "pandas_dtype": "int64",
+      "semantic_role": "numerical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 73,
+      "sample_values": [
+        "1",
+        "34",
+        "2",
+        "45"
+      ],
+      "description": "Number of months the customer has stayed with the company"
+    },
+    {
+      "column": "PhoneService",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 2,
+      "sample_values": [
+        "No",
+        "Yes"
+      ],
+      "description": "Whether the customer has a phone service (Yes, No)"
+    },
+    {
+      "column": "MultipleLines",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "No phone service",
+        "No",
+        "Yes"
+      ],
+      "description": "Whether the customer has multiple lines (Yes, No, No phone service)"
+    },
+    {
+      "column": "InternetService",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "DSL",
+        "Fiber optic",
+        "No"
+      ],
+      "description": "Customer internet service provider (DSL, Fiber optic, No)"
+    },
+    {
+      "column": "OnlineSecurity",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "description": "Whether the customer has online security add-on (Yes, No, No internet service)"
+    },
+    {
+      "column": "OnlineBackup",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "Yes",
+        "No",
+        "No internet service"
+      ],
+      "description": "Whether the customer has online backup add-on (Yes, No, No internet service)"
+    },
+    {
+      "column": "DeviceProtection",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "description": "Whether the customer has device protection add-on (Yes, No, No internet service)"
+    },
+    {
+      "column": "TechSupport",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "description": "Whether the customer has tech support add-on (Yes, No, No internet service)"
+    },
+    {
+      "column": "StreamingTV",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "description": "Whether the customer has streaming TV add-on (Yes, No, No internet service)"
+    },
+    {
+      "column": "StreamingMovies",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "description": "Whether the customer has streaming movies add-on (Yes, No, No internet service)"
+    },
+    {
+      "column": "Contract",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 3,
+      "sample_values": [
+        "Month-to-month",
+        "One year",
+        "Two year"
+      ],
+      "description": "The contract term of the customer (Month-to-month, One year, Two year)"
+    },
+    {
+      "column": "PaperlessBilling",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 2,
+      "sample_values": [
+        "Yes",
+        "No"
+      ],
+      "description": "Whether the customer has paperless billing (Yes, No)"
+    },
+    {
+      "column": "PaymentMethod",
+      "pandas_dtype": "object",
+      "semantic_role": "categorical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 4,
+      "sample_values": [
+        "Electronic check",
+        "Mailed check",
+        "Bank transfer (automatic)",
+        "Credit card (automatic)"
+      ],
+      "description": "The customer payment method (Electronic check, Mailed check, Bank transfer, Credit card)"
+    },
+    {
+      "column": "MonthlyCharges",
+      "pandas_dtype": "float64",
+      "semantic_role": "numerical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 1585,
+      "sample_values": [
+        "29.85",
+        "56.95",
+        "53.85",
+        "42.3"
+      ],
+      "description": "The amount charged to the customer monthly ($)"
+    },
+    {
+      "column": "TotalCharges",
+      "pandas_dtype": "object",
+      "semantic_role": "numerical",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 11,
+      "unique_values": 6531,
+      "sample_values": [
+        "29.85",
+        "1889.5",
+        "108.15",
+        "1840.75"
+      ],
+      "description": "The total amount charged to the customer ($)"
+    },
+    {
+      "column": "Churn",
+      "pandas_dtype": "object",
+      "semantic_role": "target",
+      "non_null_count": 7043,
+      "null_count": 0,
+      "blank_string_count": 0,
+      "unique_values": 2,
+      "sample_values": [
+        "No",
+        "Yes"
+      ],
+      "description": "Target variable: whether the customer churned within the last month (Yes, No)"
+    }
+  ],
+  "numerical_summary": {
+    "tenure": {
+      "raw_dtype": "int64",
+      "coerced_nan_count": 0,
+      "count": 7043,
+      "mean": 32.3711,
+      "std": 24.5595,
+      "min": 0.0,
+      "q25": 9.0,
+      "median": 29.0,
+      "q75": 55.0,
+      "max": 72.0
+    },
+    "MonthlyCharges": {
+      "raw_dtype": "float64",
+      "coerced_nan_count": 0,
+      "count": 7043,
+      "mean": 64.7617,
+      "std": 30.09,
+      "min": 18.25,
+      "q25": 35.5,
+      "median": 70.35,
+      "q75": 89.85,
+      "max": 118.75
+    },
+    "TotalCharges": {
+      "raw_dtype": "object",
+      "coerced_nan_count": 11,
+      "count": 7032,
+      "mean": 2283.3004,
+      "std": 2266.7714,
+      "min": 18.8,
+      "q25": 401.45,
+      "median": 1397.475,
+      "q75": 3794.7375,
+      "max": 8684.8
+    }
+  },
+  "categorical_summary": {
+    "gender": {
+      "raw_dtype": "object",
+      "cardinality": 2,
+      "value_counts": {
+        "Male": 3555,
+        "Female": 3488
+      }
+    },
+    "SeniorCitizen": {
+      "raw_dtype": "int64",
+      "cardinality": 2,
+      "value_counts": {
+        "0": 5901,
+        "1": 1142
+      }
+    },
+    "Partner": {
+      "raw_dtype": "object",
+      "cardinality": 2,
+      "value_counts": {
+        "No": 3641,
+        "Yes": 3402
+      }
+    },
+    "Dependents": {
+      "raw_dtype": "object",
+      "cardinality": 2,
+      "value_counts": {
+        "No": 4933,
+        "Yes": 2110
+      }
+    },
+    "PhoneService": {
+      "raw_dtype": "object",
+      "cardinality": 2,
+      "value_counts": {
+        "Yes": 6361,
+        "No": 682
+      }
+    },
+    "MultipleLines": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "No": 3390,
+        "Yes": 2971,
+        "No phone service": 682
+      }
+    },
+    "InternetService": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "Fiber optic": 3096,
+        "DSL": 2421,
+        "No": 1526
+      }
+    },
+    "OnlineSecurity": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "No": 3498,
+        "Yes": 2019,
+        "No internet service": 1526
+      }
+    },
+    "OnlineBackup": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "No": 3088,
+        "Yes": 2429,
+        "No internet service": 1526
+      }
+    },
+    "DeviceProtection": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "No": 3095,
+        "Yes": 2422,
+        "No internet service": 1526
+      }
+    },
+    "TechSupport": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "No": 3473,
+        "Yes": 2044,
+        "No internet service": 1526
+      }
+    },
+    "StreamingTV": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "No": 2810,
+        "Yes": 2707,
+        "No internet service": 1526
+      }
+    },
+    "StreamingMovies": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "No": 2785,
+        "Yes": 2732,
+        "No internet service": 1526
+      }
+    },
+    "Contract": {
+      "raw_dtype": "object",
+      "cardinality": 3,
+      "value_counts": {
+        "Month-to-month": 3875,
+        "Two year": 1695,
+        "One year": 1473
+      }
+    },
+    "PaperlessBilling": {
+      "raw_dtype": "object",
+      "cardinality": 2,
+      "value_counts": {
+        "Yes": 4171,
+        "No": 2872
+      }
+    },
+    "PaymentMethod": {
+      "raw_dtype": "object",
+      "cardinality": 4,
+      "value_counts": {
+        "Electronic check": 2365,
+        "Mailed check": 1612,
+        "Bank transfer (automatic)": 1544,
+        "Credit card (automatic)": 1522
+      }
+    }
+  }
+}
