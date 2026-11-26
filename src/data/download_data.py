@@ -94,7 +94,14 @@ def verify_dataset(file_path: Path = RAW_DATA_PATH) -> pd.DataFrame:
     return df
 
 
-if __name__ == "__main__":
-    force_download = "--force" in sys.argv
+def main(argv: list[str] | None = None) -> Path:
+    """CLI entrypoint for dataset ingestion and verification."""
+    args = sys.argv[1:] if argv is None else argv
+    force_download = "--force" in args
     path = download_dataset(force=force_download)
     verify_dataset(path)
+    return path
+
+
+if __name__ == "__main__":
+    main()

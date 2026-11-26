@@ -46,15 +46,23 @@ customer-churn-prediction/
 │   ├── raw/                  # Original raw immutable dataset (Telco-Customer-Churn.csv)
 │   └── processed/            # Cleaned, transformed, and split data artifacts
 ├── docs/
-│   ├── project_charter.md    # Formal business objectives, metrics, and governance
-│   └── dataset_info.md       # Complete dataset schema, data dictionary, and nuances
-├── notebooks/                # Exploratory and analytical Jupyter notebooks
+│   ├── project_charter.md            # Formal business objectives, metrics, and governance
+│   ├── dataset_info.md               # Complete dataset schema, data dictionary, and nuances
+│   └── data_understanding_report.md  # Phase 1 automated data understanding report
+├── notebooks/
+│   └── 01_data_collection_and_understanding.ipynb
+├── reports/
+│   └── phase1_data_profile.json      # Machine-readable Phase 1 dataset profile
+├── scripts/
+│   ├── init_git.py           # Repository initialization & commit helper
+│   └── run.py                # Unified dev/build/prod task runner
 ├── src/
 │   ├── __init__.py
 │   ├── config.py             # Central project paths, seeds, and feature taxonomy
-│   ├── data/                 # Ingestion, validation, and preprocessing modules
+│   ├── data/                 # Ingestion, inspection, and preprocessing modules
 │   │   ├── __init__.py
-│   │   └── download_data.py
+│   │   ├── download_data.py
+│   │   └── inspect_data.py
 │   ├── features/             # Feature engineering and transformation pipelines
 │   │   └── __init__.py
 │   ├── models/               # Model training, hyperparameter tuning, evaluation
@@ -63,8 +71,10 @@ customer-churn-prediction/
 │       └── __init__.py
 ├── tests/                    # Automated testing suite and phase exit verifications
 │   ├── __init__.py
-│   └── test_environment.py
+│   ├── test_environment.py
+│   └── test_phase1_data_understanding.py
 ├── .gitignore
+├── Makefile
 ├── pyproject.toml
 ├── requirements.txt
 └── README.md
@@ -72,34 +82,40 @@ customer-churn-prediction/
 
 ---
 
-## 🚀 Quickstart & Setup
+## 🚀 Quickstart & Project Commands
 
-### 1. Clone & Navigate
-```bash
-git clone https://github.com/organization/customer-churn-prediction.git
-cd customer-churn-prediction
-```
-
-### 2. Set Up Virtual Environment
+### 1. Set Up Virtual Environment & Dependencies
 ```bash
 python -m venv .venv
 # On Windows:
 .venv\Scripts\activate
 # On Linux / macOS:
 source .venv/bin/activate
-```
 
-### 3. Install Dependencies
-```bash
 pip install -r requirements.txt
+# Optional editable install for CLI entrypoints (churn-download, churn-inspect):
+pip install -e ".[dev]" --no-build-isolation
 ```
 
-### 4. Ingest and Verify Raw Dataset
-```bash
-python -m src.data.download_data
-```
+### 2. Development, Build & Production Commands
+Use `scripts/run.py` (cross-platform) or `Makefile`:
 
-### 5. Run Phase 0 Validation Tests
 ```bash
-pytest tests/test_environment.py -v
+# Ingest and verify raw dataset
+python scripts/run.py download
+
+# Run Phase 1 data understanding & generate reports
+python scripts/run.py inspect
+
+# Run full test suite (Phase 0 + Phase 1 exit checks)
+python scripts/run.py test
+
+# Development workflow (inspect + test)
+python scripts/run.py dev
+
+# Build check (compileall + pyproject.toml validation)
+python scripts/run.py build
+
+# End-to-end production pipeline (download -> inspect -> test)
+python scripts/run.py prod
 ```

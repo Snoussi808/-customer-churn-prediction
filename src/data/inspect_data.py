@@ -322,7 +322,8 @@ def generate_reports(
     return profile
 
 
-if __name__ == "__main__":
+def main() -> dict[str, Any]:
+    """CLI entrypoint for Phase 1 data collection & understanding inspection."""
     profile_result = generate_reports()
     dims = profile_result["dimensions"]
     target = profile_result["target_distribution"]
@@ -330,3 +331,8 @@ if __name__ == "__main__":
         f"Phase 1 inspection complete: {dims['rows']} rows x {dims['columns']} cols | "
         f"Churn counts: {target['counts']}"
     )
+    return profile_result
+
+
+if __name__ == "__main__":
+    main()

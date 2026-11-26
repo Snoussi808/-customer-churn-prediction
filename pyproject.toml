@@ -31,7 +31,16 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=7.4.0",
+    "dulwich>=1.0.0",
 ]
+
+[project.scripts]
+churn-download = "src.data.download_data:main"
+churn-inspect = "src.data.inspect_data:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
