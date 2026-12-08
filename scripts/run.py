@@ -6,11 +6,12 @@ Commands:
     download    - Ingest and verify the raw Telco Customer Churn dataset
     inspect     - Run Phase 1 data collection & understanding reports
     preprocess  - Run Phase 2 data cleaning, splitting, and preprocessing pipeline
-    test        - Run full pytest suite (Phase 0 + Phase 1 + Phase 2 + scripts)
+    eda         - Run Phase 3 exploratory data analysis & generate visualizations
+    test        - Run full pytest suite (Phases 0-3 + scripts)
     build       - Compile-check Python modules, validate pyproject.toml & entrypoints
     clean       - Remove Python build/cache artifacts (__pycache__, .pytest_cache, *.egg-info)
-    dev         - Run inspect + preprocess followed by the test suite
-    prod        - Run end-to-end production pipeline (download -> inspect -> preprocess -> test)
+    dev         - Run inspect + preprocess + eda followed by the test suite
+    prod        - Run end-to-end production pipeline (download -> inspect -> preprocess -> eda -> test)
 """
 
 import argparse
@@ -44,6 +45,13 @@ def cmd_preprocess() -> int:
     from src.data.preprocess import main as preprocess_main
 
     preprocess_main()
+    return 0
+
+
+def cmd_eda() -> int:
+    from src.data.eda import main as eda_main
+
+    eda_main()
     return 0
 
 
@@ -104,7 +112,7 @@ def cmd_clean() -> int:
 
 
 def cmd_dev() -> int:
-    for step_fn in (cmd_inspect, cmd_preprocess, cmd_test):
+    for step_fn in (cmd_inspect, cmd_preprocess, cmd_eda, cmd_test):
         rc = step_fn()
         if rc != 0:
             return rc
@@ -112,7 +120,7 @@ def cmd_dev() -> int:
 
 
 def cmd_prod(force: bool = False) -> int:
-    for step_fn in (lambda: cmd_download(force=force), cmd_inspect, cmd_preprocess, cmd_test):
+    for step_fn in (lambda: cmd_download(force=force), cmd_inspect, cmd_preprocess, cmd_eda, cmd_test):
         rc = step_fn()
         if rc != 0:
             return rc
@@ -123,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Customer Churn Prediction project runner")
     parser.add_argument(
         "command",
-        choices=["download", "inspect", "preprocess", "test", "build", "clean", "dev", "prod"],
+        choices=["download", "inspect", "preprocess", "eda", "test", "build", "clean", "dev", "prod"],
         help="Workflow command to execute",
     )
     parser.add_argument(
@@ -137,6 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         "download": lambda: cmd_download(force=args.force),
         "inspect": cmd_inspect,
         "preprocess": cmd_preprocess,
+        "eda": cmd_eda,
         "test": cmd_test,
         "build": cmd_build,
         "clean": cmd_clean,

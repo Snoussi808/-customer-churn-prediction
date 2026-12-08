@@ -1,0 +1,457 @@
+{
+  "train_rows": 4577,
+  "overall_churn_rate_pct": 26.55,
+  "demographics_and_account": {
+    "demographics": {
+      "gender": [
+        {
+          "category": "Female",
+          "total": 2269,
+          "churned": 609,
+          "churn_rate_pct": 26.84
+        },
+        {
+          "category": "Male",
+          "total": 2308,
+          "churned": 606,
+          "churn_rate_pct": 26.26
+        }
+      ],
+      "SeniorCitizen": [
+        {
+          "category": "Yes",
+          "total": 737,
+          "churned": 301,
+          "churn_rate_pct": 40.84
+        },
+        {
+          "category": "No",
+          "total": 3840,
+          "churned": 914,
+          "churn_rate_pct": 23.8
+        }
+      ],
+      "Partner": [
+        {
+          "category": "No",
+          "total": 2369,
+          "churned": 785,
+          "churn_rate_pct": 33.14
+        },
+        {
+          "category": "Yes",
+          "total": 2208,
+          "churned": 430,
+          "churn_rate_pct": 19.47
+        }
+      ],
+      "Dependents": [
+        {
+          "category": "No",
+          "total": 3206,
+          "churned": 1015,
+          "churn_rate_pct": 31.66
+        },
+        {
+          "category": "Yes",
+          "total": 1371,
+          "churned": 200,
+          "churn_rate_pct": 14.59
+        }
+      ]
+    },
+    "account_and_services": {
+      "Contract": [
+        {
+          "category": "Month-to-month",
+          "total": 2534,
+          "churned": 1081,
+          "churn_rate_pct": 42.66
+        },
+        {
+          "category": "One year",
+          "total": 937,
+          "churned": 105,
+          "churn_rate_pct": 11.21
+        },
+        {
+          "category": "Two year",
+          "total": 1106,
+          "churned": 29,
+          "churn_rate_pct": 2.62
+        }
+      ],
+      "InternetService": [
+        {
+          "category": "Fiber optic",
+          "total": 2001,
+          "churned": 841,
+          "churn_rate_pct": 42.03
+        },
+        {
+          "category": "DSL",
+          "total": 1589,
+          "churned": 300,
+          "churn_rate_pct": 18.88
+        },
+        {
+          "category": "No",
+          "total": 987,
+          "churned": 74,
+          "churn_rate_pct": 7.5
+        }
+      ],
+      "PaymentMethod": [
+        {
+          "category": "Electronic check",
+          "total": 1532,
+          "churned": 692,
+          "churn_rate_pct": 45.17
+        },
+        {
+          "category": "Mailed check",
+          "total": 1055,
+          "churned": 207,
+          "churn_rate_pct": 19.62
+        },
+        {
+          "category": "Bank transfer (automatic)",
+          "total": 1012,
+          "churned": 168,
+          "churn_rate_pct": 16.6
+        },
+        {
+          "category": "Credit card (automatic)",
+          "total": 978,
+          "churned": 148,
+          "churn_rate_pct": 15.13
+        }
+      ],
+      "PaperlessBilling": [
+        {
+          "category": "Yes",
+          "total": 2735,
+          "churned": 911,
+          "churn_rate_pct": 33.31
+        },
+        {
+          "category": "No",
+          "total": 1842,
+          "churned": 304,
+          "churn_rate_pct": 16.5
+        }
+      ],
+      "OnlineSecurity": [
+        {
+          "category": "No",
+          "total": 2269,
+          "churned": 950,
+          "churn_rate_pct": 41.87
+        },
+        {
+          "category": "Yes",
+          "total": 1321,
+          "churned": 191,
+          "churn_rate_pct": 14.46
+        },
+        {
+          "category": "No internet service",
+          "total": 987,
+          "churned": 74,
+          "churn_rate_pct": 7.5
+        }
+      ],
+      "TechSupport": [
+        {
+          "category": "No",
+          "total": 2254,
+          "churned": 942,
+          "churn_rate_pct": 41.79
+        },
+        {
+          "category": "Yes",
+          "total": 1336,
+          "churned": 199,
+          "churn_rate_pct": 14.9
+        },
+        {
+          "category": "No internet service",
+          "total": 987,
+          "churned": 74,
+          "churn_rate_pct": 7.5
+        }
+      ],
+      "OnlineBackup": [
+        {
+          "category": "No",
+          "total": 1989,
+          "churned": 800,
+          "churn_rate_pct": 40.22
+        },
+        {
+          "category": "Yes",
+          "total": 1601,
+          "churned": 341,
+          "churn_rate_pct": 21.3
+        },
+        {
+          "category": "No internet service",
+          "total": 987,
+          "churned": 74,
+          "churn_rate_pct": 7.5
+        }
+      ],
+      "DeviceProtection": [
+        {
+          "category": "No",
+          "total": 2023,
+          "churned": 791,
+          "churn_rate_pct": 39.1
+        },
+        {
+          "category": "Yes",
+          "total": 1567,
+          "churned": 350,
+          "churn_rate_pct": 22.34
+        },
+        {
+          "category": "No internet service",
+          "total": 987,
+          "churned": 74,
+          "churn_rate_pct": 7.5
+        }
+      ],
+      "StreamingTV": [
+        {
+          "category": "No",
+          "total": 1797,
+          "churned": 596,
+          "churn_rate_pct": 33.17
+        },
+        {
+          "category": "Yes",
+          "total": 1793,
+          "churned": 545,
+          "churn_rate_pct": 30.4
+        },
+        {
+          "category": "No internet service",
+          "total": 987,
+          "churned": 74,
+          "churn_rate_pct": 7.5
+        }
+      ],
+      "StreamingMovies": [
+        {
+          "category": "No",
+          "total": 1806,
+          "churned": 605,
+          "churn_rate_pct": 33.5
+        },
+        {
+          "category": "Yes",
+          "total": 1784,
+          "churned": 536,
+          "churn_rate_pct": 30.04
+        },
+        {
+          "category": "No internet service",
+          "total": 987,
+          "churned": 74,
+          "churn_rate_pct": 7.5
+        }
+      ],
+      "PhoneService": [
+        {
+          "category": "Yes",
+          "total": 4109,
+          "churned": 1097,
+          "churn_rate_pct": 26.7
+        },
+        {
+          "category": "No",
+          "total": 468,
+          "churned": 118,
+          "churn_rate_pct": 25.21
+        }
+      ],
+      "MultipleLines": [
+        {
+          "category": "Yes",
+          "total": 1923,
+          "churned": 554,
+          "churn_rate_pct": 28.81
+        },
+        {
+          "category": "No phone service",
+          "total": 468,
+          "churned": 118,
+          "churn_rate_pct": 25.21
+        },
+        {
+          "category": "No",
+          "total": 2186,
+          "churned": 543,
+          "churn_rate_pct": 24.84
+        }
+      ]
+    }
+  },
+  "numerical_patterns": {
+    "tenure": {
+      "correlation_with_churn": -0.3467,
+      "retained": {
+        "mean": 37.47,
+        "median": 37.0,
+        "std": 24.27
+      },
+      "churned": {
+        "mean": 18.11,
+        "median": 10.0,
+        "std": 19.7
+      }
+    },
+    "MonthlyCharges": {
+      "correlation_with_churn": 0.193,
+      "retained": {
+        "mean": 61.27,
+        "median": 64.38,
+        "std": 31.06
+      },
+      "churned": {
+        "mean": 74.4,
+        "median": 79.75,
+        "std": 24.71
+      }
+    },
+    "TotalCharges": {
+      "correlation_with_churn": -0.1981,
+      "retained": {
+        "mean": 2558.63,
+        "median": 1672.88,
+        "std": 2350.61
+      },
+      "churned": {
+        "mean": 1534.85,
+        "median": 680.05,
+        "std": 1886.02
+      }
+    }
+  },
+  "segments": {
+    "tenure_cohorts": [
+      {
+        "category": "0-12 months",
+        "total": 1434,
+        "churned": 675,
+        "churn_rate_pct": 47.07
+      },
+      {
+        "category": "13-24 months",
+        "total": 666,
+        "churned": 193,
+        "churn_rate_pct": 28.98
+      },
+      {
+        "category": "25-48 months",
+        "total": 1025,
+        "churned": 202,
+        "churn_rate_pct": 19.71
+      },
+      {
+        "category": "49-72 months",
+        "total": 1452,
+        "churned": 145,
+        "churn_rate_pct": 9.99
+      }
+    ],
+    "contract_x_internet": [
+      {
+        "contract": "Month-to-month",
+        "internet_service": "Fiber optic",
+        "total": 1381,
+        "churn_rate_pct": 54.89
+      },
+      {
+        "contract": "Month-to-month",
+        "internet_service": "DSL",
+        "total": 801,
+        "churn_rate_pct": 31.96
+      },
+      {
+        "contract": "One year",
+        "internet_service": "Fiber optic",
+        "total": 342,
+        "churn_rate_pct": 19.3
+      },
+      {
+        "contract": "Month-to-month",
+        "internet_service": "No",
+        "total": 352,
+        "churn_rate_pct": 19.03
+      },
+      {
+        "contract": "One year",
+        "internet_service": "DSL",
+        "total": 365,
+        "churn_rate_pct": 9.59
+      },
+      {
+        "contract": "Two year",
+        "internet_service": "Fiber optic",
+        "total": 278,
+        "churn_rate_pct": 6.12
+      },
+      {
+        "contract": "Two year",
+        "internet_service": "DSL",
+        "total": 423,
+        "churn_rate_pct": 2.13
+      },
+      {
+        "contract": "One year",
+        "internet_service": "No",
+        "total": 230,
+        "churn_rate_pct": 1.74
+      },
+      {
+        "contract": "Two year",
+        "internet_service": "No",
+        "total": 405,
+        "churn_rate_pct": 0.74
+      }
+    ]
+  },
+  "correlations": {
+    "tenure": {
+      "tenure": 1.0,
+      "MonthlyCharges": 0.2603,
+      "TotalCharges": 0.8331,
+      "Churn": -0.3467
+    },
+    "MonthlyCharges": {
+      "tenure": 0.2603,
+      "MonthlyCharges": 1.0,
+      "TotalCharges": 0.6516,
+      "Churn": 0.193
+    },
+    "TotalCharges": {
+      "tenure": 0.8331,
+      "MonthlyCharges": 0.6516,
+      "TotalCharges": 1.0,
+      "Churn": -0.1981
+    },
+    "Churn": {
+      "tenure": -0.3467,
+      "MonthlyCharges": 0.193,
+      "TotalCharges": -0.1981,
+      "Churn": 1.0
+    }
+  },
+  "figures": [
+    "01_churn_overview_and_demographics.png",
+    "02_numerical_distributions_by_churn.png",
+    "03_account_and_service_churn_rates.png",
+    "04_correlation_and_segment_heatmap.png"
+  ]
+}

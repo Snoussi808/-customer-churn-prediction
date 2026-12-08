@@ -17,7 +17,7 @@ This project is structured into **nine phases** across **two major releases**. A
 | **0** | Release 1 | Project Setup, Governance & Planning | ✅ **Done** |
 | **1** | Release 1 | Data Collection & Understanding | ✅ **Done** |
 | **2** | Release 1 | Data Cleaning & Preprocessing Pipeline | ✅ **Done** |
-| **3** | Release 1 | Exploratory Data Analysis (EDA) | ⬜ Not started |
+| **3** | Release 1 | Exploratory Data Analysis (EDA) | ✅ **Done** |
 | **4** | Release 1 | Feature Engineering & Selection | ⬜ Not started |
 | **5** | Release 1 | Model Development & Benchmark Evaluation | ⬜ Not started |
 | **6** | Release 2 | Hyperparameter Optimization & SHAP Explainability | ⬜ Not started |
@@ -116,15 +116,18 @@ python scripts/run.py inspect
 # Run Phase 2 data cleaning, splitting & preprocessing
 python scripts/run.py preprocess
 
-# Run full test suite (Phase 0 + Phase 1 + Phase 2 exit checks)
+# Run Phase 3 exploratory data analysis & visualizations
+python scripts/run.py eda
+
+# Run full test suite (Phases 0-3 + scripts)
 python scripts/run.py test
 
-# Development workflow (inspect + preprocess + test)
+# Development workflow (inspect + preprocess + eda + test)
 python scripts/run.py dev
 
 # Build check (compileall + pyproject.toml validation)
 python scripts/run.py build
 
-# End-to-end production pipeline (download -> inspect -> preprocess -> test)
+# End-to-end production pipeline (download -> inspect -> preprocess -> eda -> test)
 python scripts/run.py prod
 ```

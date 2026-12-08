@@ -38,6 +38,7 @@ dev = [
 churn-download = "src.data.download_data:main"
 churn-inspect = "src.data.inspect_data:main"
 churn-preprocess = "src.data.preprocess:main"
+churn-eda = "src.data.eda:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

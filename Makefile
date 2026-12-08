@@ -1,4 +1,4 @@
-.PHONY: download inspect preprocess test build clean dev prod
+.PHONY: download inspect preprocess eda test build clean dev prod
 
 PYTHON ?= .venv/Scripts/python.exe
 
@@ -10,6 +10,9 @@ inspect:
 
 preprocess:
 	$(PYTHON) -m src.data.preprocess
+
+eda:
+	$(PYTHON) -m src.data.eda
 
 test:
 	$(PYTHON) -m pytest tests/ -v

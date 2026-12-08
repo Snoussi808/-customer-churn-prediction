@@ -16,7 +16,7 @@ def test_pyproject_entrypoints_are_valid():
         meta = tomllib.load(f)
 
     scripts = meta["project"]["scripts"]
-    for expected in ("churn-download", "churn-inspect", "churn-preprocess"):
+    for expected in ("churn-download", "churn-inspect", "churn-preprocess", "churn-eda"):
         assert expected in scripts, f"Missing CLI entrypoint: {expected}"
         mod_name, attr_name = scripts[expected].split(":", 1)
         mod = importlib.import_module(mod_name)
@@ -25,18 +25,19 @@ def test_pyproject_entrypoints_are_valid():
 
 def test_run_script_build_and_pipeline_commands():
     """Verify scripts/run.py build and pipeline subcommands succeed."""
-    from scripts.run import cmd_build, cmd_download, cmd_inspect, cmd_preprocess
+    from scripts.run import cmd_build, cmd_download, cmd_eda, cmd_inspect, cmd_preprocess
 
     assert cmd_build() == 0
     assert cmd_download(force=False) == 0
     assert cmd_inspect() == 0
     assert cmd_preprocess() == 0
+    assert cmd_eda() == 0
 
 
 def test_makefile_targets_present():
     """Verify Makefile defines all expected dev, build, and prod targets."""
     makefile_text = (PROJECT_ROOT / "Makefile").read_text(encoding="utf-8")
-    for target in ("download:", "inspect:", "preprocess:", "test:", "build:", "clean:", "dev:", "prod:"):
+    for target in ("download:", "inspect:", "preprocess:", "eda:", "test:", "build:", "clean:", "dev:", "prod:"):
         assert target in makefile_text, f"Missing Makefile target: {target}"
 
 
