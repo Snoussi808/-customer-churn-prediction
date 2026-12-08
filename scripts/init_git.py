@@ -20,7 +20,9 @@ TRACKED_FILES = [
     "docs/project_charter.md",
     "docs/dataset_info.md",
     "docs/data_understanding_report.md",
+    "docs/preprocessing_report.md",
     "reports/phase1_data_profile.json",
+    "reports/phase2_preprocessing_report.json",
     "notebooks/01_data_collection_and_understanding.ipynb",
     "scripts/init_git.py",
     "scripts/run.py",
@@ -29,12 +31,14 @@ TRACKED_FILES = [
     "src/data/__init__.py",
     "src/data/download_data.py",
     "src/data/inspect_data.py",
+    "src/data/preprocess.py",
     "src/features/__init__.py",
     "src/models/__init__.py",
     "src/api/__init__.py",
     "tests/__init__.py",
     "tests/test_environment.py",
     "tests/test_phase1_data_understanding.py",
+    "tests/test_phase2_preprocessing.py",
 ]
 
 

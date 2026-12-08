@@ -1,0 +1,71 @@
+{
+  "cleaning": {
+    "initial_rows": 7043,
+    "cleaned_rows": 7043,
+    "duplicates_removed": 0,
+    "total_charges_blanks_imputed": 11
+  },
+  "splits": {
+    "train": {
+      "rows": 4577,
+      "share_pct": 64.99,
+      "churn_rate_pct": 26.55
+    },
+    "val": {
+      "rows": 1057,
+      "share_pct": 15.01,
+      "churn_rate_pct": 26.49
+    },
+    "test": {
+      "rows": 1409,
+      "share_pct": 20.01,
+      "churn_rate_pct": 26.54
+    }
+  },
+  "encoding": {
+    "raw_feature_count": 19,
+    "encoded_feature_count": 40,
+    "encoded_feature_names": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges",
+      "gender_Male",
+      "SeniorCitizen_Yes",
+      "Partner_Yes",
+      "Dependents_Yes",
+      "PhoneService_Yes",
+      "MultipleLines_No",
+      "MultipleLines_No phone service",
+      "MultipleLines_Yes",
+      "InternetService_DSL",
+      "InternetService_Fiber optic",
+      "InternetService_No",
+      "OnlineSecurity_No",
+      "OnlineSecurity_No internet service",
+      "OnlineSecurity_Yes",
+      "OnlineBackup_No",
+      "OnlineBackup_No internet service",
+      "OnlineBackup_Yes",
+      "DeviceProtection_No",
+      "DeviceProtection_No internet service",
+      "DeviceProtection_Yes",
+      "TechSupport_No",
+      "TechSupport_No internet service",
+      "TechSupport_Yes",
+      "StreamingTV_No",
+      "StreamingTV_No internet service",
+      "StreamingTV_Yes",
+      "StreamingMovies_No",
+      "StreamingMovies_No internet service",
+      "StreamingMovies_Yes",
+      "Contract_Month-to-month",
+      "Contract_One year",
+      "Contract_Two year",
+      "PaperlessBilling_Yes",
+      "PaymentMethod_Bank transfer (automatic)",
+      "PaymentMethod_Credit card (automatic)",
+      "PaymentMethod_Electronic check",
+      "PaymentMethod_Mailed check"
+    ]
+  }
+}

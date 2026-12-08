@@ -1,4 +1,4 @@
-.PHONY: download inspect test build dev prod
+.PHONY: download inspect preprocess test build dev prod
 
 PYTHON ?= .venv/Scripts/python.exe
 
@@ -7,6 +7,9 @@ download:
 
 inspect:
 	$(PYTHON) -m src.data.inspect_data
+
+preprocess:
+	$(PYTHON) -m src.data.preprocess
 
 test:
 	$(PYTHON) -m pytest tests/ -v

@@ -3,12 +3,13 @@ Unified project task runner for development, build, and production workflows.
 Usage:
     python scripts/run.py <command>
 Commands:
-    download  - Ingest and verify the raw Telco Customer Churn dataset
-    inspect   - Run Phase 1 data collection & understanding reports
-    test      - Run full pytest suite (Phase 0 + Phase 1)
-    build     - Compile-check all Python modules and validate packaging config
-    dev       - Run Phase 1 inspection followed by the test suite
-    prod      - Run end-to-end production pipeline (download -> inspect -> test)
+    download    - Ingest and verify the raw Telco Customer Churn dataset
+    inspect     - Run Phase 1 data collection & understanding reports
+    preprocess  - Run Phase 2 data cleaning, splitting, and preprocessing pipeline
+    test        - Run full pytest suite (Phase 0 + Phase 1 + Phase 2)
+    build       - Compile-check all Python modules and validate packaging config
+    dev         - Run inspect + preprocess followed by the test suite
+    prod        - Run end-to-end production pipeline (download -> inspect -> preprocess -> test)
 """
 
 import argparse
@@ -33,6 +34,13 @@ def cmd_inspect() -> int:
     from src.data.inspect_data import main as inspect_main
 
     inspect_main()
+    return 0
+
+
+def cmd_preprocess() -> int:
+    from src.data.preprocess import main as preprocess_main
+
+    preprocess_main()
     return 0
 
 
@@ -63,14 +71,15 @@ def cmd_build() -> int:
 
 
 def cmd_dev() -> int:
-    rc = cmd_inspect()
-    if rc != 0:
-        return rc
-    return cmd_test()
+    for step_fn in (cmd_inspect, cmd_preprocess, cmd_test):
+        rc = step_fn()
+        if rc != 0:
+            return rc
+    return 0
 
 
 def cmd_prod(force: bool = False) -> int:
-    for step_fn in (lambda: cmd_download(force=force), cmd_inspect, cmd_test):
+    for step_fn in (lambda: cmd_download(force=force), cmd_inspect, cmd_preprocess, cmd_test):
         rc = step_fn()
         if rc != 0:
             return rc
@@ -81,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Customer Churn Prediction project runner")
     parser.add_argument(
         "command",
-        choices=["download", "inspect", "test", "build", "dev", "prod"],
+        choices=["download", "inspect", "preprocess", "test", "build", "dev", "prod"],
         help="Workflow command to execute",
     )
     parser.add_argument(
@@ -94,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     dispatch = {
         "download": lambda: cmd_download(force=args.force),
         "inspect": cmd_inspect,
+        "preprocess": cmd_preprocess,
         "test": cmd_test,
         "build": cmd_build,
         "dev": cmd_dev,

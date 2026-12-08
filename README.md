@@ -16,7 +16,7 @@ This project is structured into **nine phases** across **two major releases**. A
 |:---:|:---:|:---|:---:|
 | **0** | Release 1 | Project Setup, Governance & Planning | ✅ **Done** |
 | **1** | Release 1 | Data Collection & Understanding | ✅ **Done** |
-| **2** | Release 1 | Data Cleaning & Preprocessing Pipeline | ⬜ Not started |
+| **2** | Release 1 | Data Cleaning & Preprocessing Pipeline | ✅ **Done** |
 | **3** | Release 1 | Exploratory Data Analysis (EDA) | ⬜ Not started |
 | **4** | Release 1 | Feature Engineering & Selection | ⬜ Not started |
 | **5** | Release 1 | Model Development & Benchmark Evaluation | ⬜ Not started |
@@ -48,11 +48,15 @@ customer-churn-prediction/
 ├── docs/
 │   ├── project_charter.md            # Formal business objectives, metrics, and governance
 │   ├── dataset_info.md               # Complete dataset schema, data dictionary, and nuances
-│   └── data_understanding_report.md  # Phase 1 automated data understanding report
+│   ├── data_understanding_report.md  # Phase 1 automated data understanding report
+│   └── preprocessing_report.md       # Phase 2 data cleaning & preprocessing report
+├── models/
+│   └── preprocessor.joblib           # Fitted scikit-learn preprocessing pipeline
 ├── notebooks/
 │   └── 01_data_collection_and_understanding.ipynb
 ├── reports/
-│   └── phase1_data_profile.json      # Machine-readable Phase 1 dataset profile
+│   ├── phase1_data_profile.json      # Machine-readable Phase 1 dataset profile
+│   └── phase2_preprocessing_report.json
 ├── scripts/
 │   ├── init_git.py           # Repository initialization & commit helper
 │   └── run.py                # Unified dev/build/prod task runner
@@ -62,7 +66,8 @@ customer-churn-prediction/
 │   ├── data/                 # Ingestion, inspection, and preprocessing modules
 │   │   ├── __init__.py
 │   │   ├── download_data.py
-│   │   └── inspect_data.py
+│   │   ├── inspect_data.py
+│   │   └── preprocess.py
 │   ├── features/             # Feature engineering and transformation pipelines
 │   │   └── __init__.py
 │   ├── models/               # Model training, hyperparameter tuning, evaluation
@@ -72,7 +77,8 @@ customer-churn-prediction/
 ├── tests/                    # Automated testing suite and phase exit verifications
 │   ├── __init__.py
 │   ├── test_environment.py
-│   └── test_phase1_data_understanding.py
+│   ├── test_phase1_data_understanding.py
+│   └── test_phase2_preprocessing.py
 ├── .gitignore
 ├── Makefile
 ├── pyproject.toml
@@ -107,15 +113,18 @@ python scripts/run.py download
 # Run Phase 1 data understanding & generate reports
 python scripts/run.py inspect
 
-# Run full test suite (Phase 0 + Phase 1 exit checks)
+# Run Phase 2 data cleaning, splitting & preprocessing
+python scripts/run.py preprocess
+
+# Run full test suite (Phase 0 + Phase 1 + Phase 2 exit checks)
 python scripts/run.py test
 
-# Development workflow (inspect + test)
+# Development workflow (inspect + preprocess + test)
 python scripts/run.py dev
 
 # Build check (compileall + pyproject.toml validation)
 python scripts/run.py build
 
-# End-to-end production pipeline (download -> inspect -> test)
+# End-to-end production pipeline (download -> inspect -> preprocess -> test)
 python scripts/run.py prod
 ```
