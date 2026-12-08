@@ -1,4 +1,4 @@
-.PHONY: download inspect preprocess test build dev prod
+.PHONY: download inspect preprocess test build clean dev prod
 
 PYTHON ?= .venv/Scripts/python.exe
 
@@ -16,6 +16,9 @@ test:
 
 build:
 	$(PYTHON) scripts/run.py build
+
+clean:
+	$(PYTHON) scripts/run.py clean
 
 dev:
 	$(PYTHON) scripts/run.py dev

@@ -39,6 +39,7 @@ TRACKED_FILES = [
     "tests/test_environment.py",
     "tests/test_phase1_data_understanding.py",
     "tests/test_phase2_preprocessing.py",
+    "tests/test_scripts.py",
 ]
 
 

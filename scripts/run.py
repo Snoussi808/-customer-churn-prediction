@@ -6,14 +6,17 @@ Commands:
     download    - Ingest and verify the raw Telco Customer Churn dataset
     inspect     - Run Phase 1 data collection & understanding reports
     preprocess  - Run Phase 2 data cleaning, splitting, and preprocessing pipeline
-    test        - Run full pytest suite (Phase 0 + Phase 1 + Phase 2)
-    build       - Compile-check all Python modules and validate packaging config
+    test        - Run full pytest suite (Phase 0 + Phase 1 + Phase 2 + scripts)
+    build       - Compile-check Python modules, validate pyproject.toml & entrypoints
+    clean       - Remove Python build/cache artifacts (__pycache__, .pytest_cache, *.egg-info)
     dev         - Run inspect + preprocess followed by the test suite
     prod        - Run end-to-end production pipeline (download -> inspect -> preprocess -> test)
 """
 
 import argparse
 import compileall
+import importlib
+import shutil
 import sys
 from pathlib import Path
 
@@ -56,17 +59,47 @@ def cmd_build() -> int:
     pyproject_path = PROJECT_ROOT / "pyproject.toml"
     with open(pyproject_path, "rb") as f:
         meta = tomllib.load(f)
-    assert "project" in meta and "scripts" in meta["project"], "Invalid pyproject.toml"
+
+    project_meta = meta.get("project", {})
+    scripts_meta = project_meta.get("scripts", {})
+    if not project_meta or not scripts_meta:
+        print("Invalid pyproject.toml: missing [project] or [project.scripts]", file=sys.stderr)
+        return 1
+
+    # Verify all declared CLI entrypoints resolve cleanly
+    for script_name, target in scripts_meta.items():
+        mod_name, attr_name = target.split(":", 1)
+        mod = importlib.import_module(mod_name)
+        if not callable(getattr(mod, attr_name, None)):
+            print(f"Entrypoint {script_name} -> {target} is not callable", file=sys.stderr)
+            return 1
 
     ok = True
     for folder in ["src", "scripts", "tests"]:
-        target = PROJECT_ROOT / folder
-        if target.exists():
-            ok = compileall.compile_dir(str(target), quiet=1) and ok
+        target_dir = PROJECT_ROOT / folder
+        if target_dir.exists():
+            ok = compileall.compile_dir(str(target_dir), quiet=1) and ok
     if not ok:
         print("Build verification failed during compileall.", file=sys.stderr)
         return 1
-    print(f"Build check PASSED for {meta['project']['name']} v{meta['project']['version']}")
+
+    print(
+        f"Build check PASSED for {project_meta['name']} v{project_meta['version']} "
+        f"({len(scripts_meta)} CLI entrypoints verified)"
+    )
+    return 0
+
+
+def cmd_clean() -> int:
+    removed = 0
+    for pattern in ("__pycache__", ".pytest_cache", "build", "dist", "*.egg-info"):
+        for path in PROJECT_ROOT.rglob(pattern):
+            if ".venv" in path.parts:
+                continue
+            if path.is_dir():
+                shutil.rmtree(path, ignore_errors=True)
+                removed += 1
+    print(f"Cleaned {removed} cache/build directories.")
     return 0
 
 
@@ -90,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Customer Churn Prediction project runner")
     parser.add_argument(
         "command",
-        choices=["download", "inspect", "preprocess", "test", "build", "dev", "prod"],
+        choices=["download", "inspect", "preprocess", "test", "build", "clean", "dev", "prod"],
         help="Workflow command to execute",
     )
     parser.add_argument(
@@ -106,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         "preprocess": cmd_preprocess,
         "test": cmd_test,
         "build": cmd_build,
+        "clean": cmd_clean,
         "dev": cmd_dev,
         "prod": lambda: cmd_prod(force=args.force),
     }
