@@ -49,25 +49,30 @@ customer-churn-prediction/
 │   ├── project_charter.md            # Formal business objectives, metrics, and governance
 │   ├── dataset_info.md               # Complete dataset schema, data dictionary, and nuances
 │   ├── data_understanding_report.md  # Phase 1 automated data understanding report
-│   └── preprocessing_report.md       # Phase 2 data cleaning & preprocessing report
+│   ├── preprocessing_report.md       # Phase 2 data cleaning & preprocessing report
+│   └── eda_report.md                 # Phase 3 exploratory data analysis report
 ├── models/
 │   └── preprocessor.joblib           # Fitted scikit-learn preprocessing pipeline
 ├── notebooks/
-│   └── 01_data_collection_and_understanding.ipynb
+│   ├── 01_data_collection_and_understanding.ipynb
+│   └── 03_exploratory_data_analysis.ipynb
 ├── reports/
+│   ├── figures/                      # Phase 3 EDA visualizations (PNG)
 │   ├── phase1_data_profile.json      # Machine-readable Phase 1 dataset profile
-│   └── phase2_preprocessing_report.json
+│   ├── phase2_preprocessing_report.json
+│   └── phase3_eda_summary.json
 ├── scripts/
 │   ├── init_git.py           # Repository initialization & commit helper
 │   └── run.py                # Unified dev/build/prod task runner
 ├── src/
 │   ├── __init__.py
 │   ├── config.py             # Central project paths, seeds, and feature taxonomy
-│   ├── data/                 # Ingestion, inspection, and preprocessing modules
+│   ├── data/                 # Ingestion, inspection, preprocessing, and EDA modules
 │   │   ├── __init__.py
 │   │   ├── download_data.py
 │   │   ├── inspect_data.py
-│   │   └── preprocess.py
+│   │   ├── preprocess.py
+│   │   └── eda.py
 │   ├── features/             # Feature engineering and transformation pipelines
 │   │   └── __init__.py
 │   ├── models/               # Model training, hyperparameter tuning, evaluation
@@ -78,7 +83,9 @@ customer-churn-prediction/
 │   ├── __init__.py
 │   ├── test_environment.py
 │   ├── test_phase1_data_understanding.py
-│   └── test_phase2_preprocessing.py
+│   ├── test_phase2_preprocessing.py
+│   ├── test_phase3_eda.py
+│   └── test_scripts.py
 ├── .gitignore
 ├── Makefile
 ├── pyproject.toml
@@ -99,7 +106,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
-# Optional editable install for CLI entrypoints (churn-download, churn-inspect):
+# Optional editable install for CLI entrypoints (churn-download, churn-inspect, churn-preprocess, churn-eda):
 pip install -e ".[dev]" --no-build-isolation
 ```
 
